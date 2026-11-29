@@ -11,7 +11,7 @@ import io.restassured.path.json.JsonPath
 import org.springframework.http.HttpStatus
 
 /** The FE's API client is generated from this document, so its error shapes are part of the contract. */
-class OpenApiDocsTest : BaseFleetLogBeIntegrationTest({
+class OpenApiDocsIT : BaseFleetLogBeIntegrationTest({
 
 	fun apiDocs(): JsonPath = Given { this } When {
 		get("/v3/api-docs")

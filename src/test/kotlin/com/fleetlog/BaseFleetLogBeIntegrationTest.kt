@@ -35,8 +35,10 @@ abstract class BaseFleetLogBeIntegrationTest(body: BaseFleetLogBeIntegrationTest
 	companion object {
 
 		// One container for the whole test run, shared by every integration spec. Not private: a
-		// migration test creates a scratch database of its own in it.
-		internal val postgres = PostgreSQLContainer("postgres:18-alpine").apply { start() }
+		// migration test creates a scratch database of its own in it. Lazy: Kotest constructs every
+		// spec once during discovery to enumerate its tests, even one later filtered out by tag — an
+		// eager container here would start Docker for a run that excludes every Integration-tagged spec.
+		internal val postgres by lazy { PostgreSQLContainer("postgres:18-alpine").apply { start() } }
 
 		@JvmStatic
 		@DynamicPropertySource

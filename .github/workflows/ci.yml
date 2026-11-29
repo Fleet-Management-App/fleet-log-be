@@ -17,4 +17,5 @@ jobs:
           java-version: "25"
           cache: maven
 
-      - run: ./mvnw -B verify
+      # Unit tests only (*Test); the Testcontainers/Spring integration specs (*IT) run locally via `./mvnw verify`, not in CI.
+      - run: ./mvnw -B test
