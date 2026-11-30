@@ -30,8 +30,8 @@ object Accounts {
 			statusCode(201)
 		} Extract { path("accessToken") }
 
-	fun login(email: String): String =
-		Given { body(LoginRequest(email, PASSWORD)) } When {
+	fun login(email: String, password: String = PASSWORD): String =
+		Given { body(LoginRequest(email, password)) } When {
 			post("/api/auth/login")
 		} Then {
 			statusCode(200)
