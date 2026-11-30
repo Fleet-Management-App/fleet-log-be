@@ -62,6 +62,11 @@ object Accounts {
 			statusCode(200)
 		} Extract { path("accessToken") }
 
+	fun decline(token: String, invitationId: String): ValidatableResponse =
+		Given { withBearer(token) } When {
+			post("/api/invitations/$invitationId/decline")
+		} Then { this }
+
 	/** A new account joining [fleetManagerToken]'s organization with [role]. */
 	fun memberOf(fleetManagerToken: String, role: Role, email: String = uniqueEmail(role.name.lowercase())): String =
 		memberOf(fleetManagerToken, setOf(role), email)

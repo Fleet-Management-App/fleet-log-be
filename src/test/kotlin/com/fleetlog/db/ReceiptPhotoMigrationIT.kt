@@ -16,7 +16,7 @@ import java.util.UUID
  * it on an empty trip table, so that proves only that it applies. This builds the schema up to 004 in
  * a scratch database (in the shared test container), inserts receipts the old way, then runs 005.
  */
-class ReceiptPhotoMigrationTest : DescribeSpec({
+class ReceiptPhotoMigrationIT : DescribeSpec({
 
 	describe("005-receipt-photo-as-bytea") {
 		it("moves base64 data-URL receipts into fuel_receipt as bytes and drops what can't be converted") {

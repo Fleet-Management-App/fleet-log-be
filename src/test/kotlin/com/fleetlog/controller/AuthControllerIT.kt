@@ -19,7 +19,7 @@ import org.hamcrest.Matchers.equalTo
 import org.springframework.http.HttpStatus
 import java.util.UUID
 
-class AuthControllerTest : BaseFleetLogBeIntegrationTest({
+class AuthControllerIT : BaseFleetLogBeIntegrationTest({
 
 	describe("POST /api/auth/sign-up") {
 		it("creates an account without an organization") {

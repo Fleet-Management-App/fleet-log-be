@@ -23,7 +23,7 @@ import java.util.UUID
 /** Deliberately missing every field but `plate`, to exercise the 400 path — `VehicleCreateRequest` has none optional. */
 private data class IncompleteVehicleCreateRequest(val plate: String)
 
-class VehicleControllerTest : BaseFleetLogBeIntegrationTest({
+class VehicleControllerIT : BaseFleetLogBeIntegrationTest({
 
 	describe("POST /api/vehicles") {
 		it("lets a Fleet Manager register a vehicle, defaulting status to ACTIVE, and lists it back") {

@@ -30,7 +30,7 @@ import org.springframework.http.HttpStatus
 import java.util.Base64
 import java.util.UUID
 
-class TripControllerTest : BaseFleetLogBeIntegrationTest({
+class TripControllerIT : BaseFleetLogBeIntegrationTest({
 
 	describe("POST /api/trips") {
 		it("starts a trip in PLANNED status") {

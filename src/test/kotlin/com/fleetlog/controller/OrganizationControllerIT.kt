@@ -20,7 +20,7 @@ import io.restassured.module.kotlin.extensions.When
 import org.hamcrest.Matchers.equalTo
 import org.springframework.http.HttpStatus
 
-class OrganizationControllerTest : BaseFleetLogBeIntegrationTest({
+class OrganizationControllerIT : BaseFleetLogBeIntegrationTest({
 
 	describe("POST /api/organizations") {
 		it("makes the creator the first Fleet Manager and switches them to it") {
