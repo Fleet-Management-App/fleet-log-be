@@ -152,11 +152,12 @@ class OrganizationMembersControllerIT : BaseFleetLogBeIntegrationTest({
 			}
 		}
 
-		// The duplicate checks are per organization: being a member of, or invited to, another one doesn't count
-		it("invites a member of another organization") {
+		it("invites someone who is a member of, or invited to, another organization") {
 			val email = uniqueEmail()
-			Accounts.memberOf(Accounts.createOrganization(), Role.DRIVER, email)
-			Accounts.invite(Accounts.createOrganization(), Role.DRIVER, email)
+			val otherOrgWhereMember = Accounts.createOrganization()
+			Accounts.memberOf(otherOrgWhereMember, Role.DRIVER, email)
+			val otherOrgWhereInvited = Accounts.createOrganization()
+			Accounts.invite(otherOrgWhereInvited, Role.DRIVER, email)
 
 			Given {
 				withBearer(Accounts.createOrganization()).body(CreateInvitationRequest(email, setOf(Role.DRIVER)))
