@@ -29,10 +29,10 @@ import org.springframework.transaction.annotation.Transactional
  * Runs once: skipped when the demo Fleet Manager already exists.
  */
 @Component
-// Before DemoFleetDataInitializer, which adds vehicles and trips to these accounts
+// Before DemoVehiclesAndTripsSeeder, which adds vehicles and trips to these accounts
 @Order(1)
 @ConditionalOnProperty(name = ["fleetlog.demo-data.enabled"], havingValue = "true")
-class DemoDataInitializer(
+class DemoAccountsSeeder(
 	private val userRepository: AppUserRepository,
 	private val organizationRepository: OrganizationRepository,
 	private val membershipRepository: MembershipRepository,
@@ -72,7 +72,7 @@ class DemoDataInitializer(
 
 	companion object {
 		const val DEMO_PASSWORD = "demo1234"
-		private val log = LoggerFactory.getLogger(DemoDataInitializer::class.java)
+		private val log = LoggerFactory.getLogger(DemoAccountsSeeder::class.java)
 	}
 
 }

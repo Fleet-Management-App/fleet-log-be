@@ -19,9 +19,9 @@ import org.springframework.boot.DefaultApplicationArguments
 import org.springframework.http.HttpStatus
 
 /** The demo fleet (FLOG-63) is created on start in every environment, the test one included. */
-class DemoFleetDataInitializerIT : BaseFleetLogBeIntegrationTest({
+class DemoVehiclesAndTripsSeederIT : BaseFleetLogBeIntegrationTest({
 
-	fun loginAsPetr() = Accounts.login("petr@demo.fleetlog.app", DemoDataInitializer.DEMO_PASSWORD)
+	fun loginAsPetr() = Accounts.login("petr@demo.fleetlog.app", DemoAccountsSeeder.DEMO_PASSWORD)
 
 	fun getTrips(token: String): List<TripResponse> =
 		Given {
@@ -73,7 +73,7 @@ class DemoFleetDataInitializerIT : BaseFleetLogBeIntegrationTest({
 			val before = getTrips(loginAsPetr()).size
 
 			testContextManager().testContext.applicationContext
-				.getBean(DemoFleetDataInitializer::class.java)
+				.getBean(DemoVehiclesAndTripsSeeder::class.java)
 				.run(DefaultApplicationArguments())
 
 			getTrips(loginAsPetr()).size shouldBe before
