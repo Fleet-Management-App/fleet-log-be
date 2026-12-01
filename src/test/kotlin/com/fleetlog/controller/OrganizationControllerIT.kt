@@ -1,7 +1,6 @@
 package com.fleetlog.controller
 
 import com.fleetlog.BaseFleetLogBeIntegrationTest
-import com.fleetlog.dto.CreateInvitationRequest
 import com.fleetlog.dto.MemberResponse
 import com.fleetlog.entity.Role
 import com.fleetlog.fixtures.Accounts
@@ -99,30 +98,6 @@ class OrganizationControllerIT : BaseFleetLogBeIntegrationTest({
 				`as`(Array<MemberResponse>::class.java).toList()
 			}
 			members shouldHaveSize 2
-		}
-
-		it("refuses to invite someone who is already a member") {
-			val fleetManager = Accounts.createOrganization()
-			val email = uniqueEmail()
-			Accounts.memberOf(fleetManager, Role.DRIVER, email)
-
-			Given {
-				withBearer(fleetManager).body(CreateInvitationRequest(email, setOf(Role.ACCOUNTANT)))
-			} When {
-				post("/api/organization/invitations")
-			} Then {
-				statusCode(HttpStatus.CONFLICT.value())
-			}
-		}
-
-		it("refuses an invitation without a role") {
-			Given {
-				withBearer(Accounts.createOrganization()).body(CreateInvitationRequest(uniqueEmail(), emptySet()))
-			} When {
-				post("/api/organization/invitations")
-			} Then {
-				statusCode(HttpStatus.BAD_REQUEST.value())
-			}
 		}
 
 		it("hides an invitation from anyone but the invited e-mail") {

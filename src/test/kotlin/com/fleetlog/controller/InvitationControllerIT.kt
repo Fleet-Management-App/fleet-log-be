@@ -5,6 +5,9 @@ import com.fleetlog.entity.Role
 import com.fleetlog.fixtures.Accounts
 import com.fleetlog.fixtures.Accounts.uniqueEmail
 import com.fleetlog.fixtures.withBearer
+import io.kotest.matchers.collections.shouldHaveSize
+import io.kotest.matchers.nulls.shouldNotBeNull
+import io.kotest.matchers.shouldBe
 import io.restassured.module.kotlin.extensions.Given
 import io.restassured.module.kotlin.extensions.Then
 import io.restassured.module.kotlin.extensions.When
@@ -15,6 +18,20 @@ import java.util.UUID
 class InvitationControllerIT : BaseFleetLogBeIntegrationTest({
 
 	describe("POST /api/invitations/{id}/accept") {
+		it("adds the membership on top of the ones the person already has and switches to it") {
+			val email = uniqueEmail()
+			Accounts.createOrganization(Accounts.signUp(email), "Home Org")
+			val invitationId = Accounts.invite(Accounts.createOrganization(name = "Inviting Org"), setOf(Role.DRIVER, Role.ACCOUNTANT), email)
+
+			val me = Accounts.getMe(Accounts.accept(Accounts.login(email), invitationId))
+			me.memberships.associate { it.organizationName to it.roles } shouldBe mapOf(
+				"Home Org" to setOf(Role.FLEET_MANAGER),
+				"Inviting Org" to setOf(Role.DRIVER, Role.ACCOUNTANT),
+			)
+			me.activeOrganization.shouldNotBeNull().organizationName shouldBe "Inviting Org"
+			me.pendingInvitations shouldHaveSize 0
+		}
+
 		it("returns 404 for an invitation that doesn't exist") {
 			Given {
 				withBearer(Accounts.signUp())
