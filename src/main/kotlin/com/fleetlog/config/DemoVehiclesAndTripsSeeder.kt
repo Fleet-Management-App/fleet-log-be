@@ -29,7 +29,7 @@ import java.time.ZoneId
 
 /**
  * Demo vehicles and trips in "Demo Fleet s.r.o." (FLOG-63), on top of the demo accounts from
- * [DemoDataInitializer], so every trip flow can be tested without first clicking the data together:
+ * [DemoAccountsSeeder], so every trip flow can be tested without first clicking the data together:
  *
  * - vehicles for each case the Plan a Trip form shows: available, vignette ending within 30 days,
  *   vignette expired (warns, BR-02), suspended and STK expired (can't be picked, BR-01), in service
@@ -48,7 +48,7 @@ import java.time.ZoneId
 @Component
 @Order(2)
 @ConditionalOnProperty(name = ["fleetlog.demo-data.enabled"], havingValue = "true")
-class DemoFleetDataInitializer(
+class DemoVehiclesAndTripsSeeder(
 	private val userRepository: AppUserRepository,
 	private val membershipRepository: MembershipRepository,
 	private val vehicleRepository: VehicleRepository,
@@ -182,7 +182,7 @@ class DemoFleetDataInitializer(
 		private const val DEMO_FLEET_NAME = "Demo Fleet s.r.o."
 		private const val OCTAVIA_PLATE = "5DF 0001"
 		private val ZONE = ZoneId.of("Europe/Prague")
-		private val log = LoggerFactory.getLogger(DemoFleetDataInitializer::class.java)
+		private val log = LoggerFactory.getLogger(DemoVehiclesAndTripsSeeder::class.java)
 	}
 
 }
