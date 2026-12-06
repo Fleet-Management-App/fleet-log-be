@@ -55,7 +55,8 @@ class OrganizationMembersControllerIT : BaseFleetLogBeIntegrationTest({
 			} When {
 				get("/api/organization/invitations")
 			} Then {
-				statusCode(HttpStatus.FORBIDDEN.value())
+				// DO NOT MERGE: deliberately wrong (the API answers 403) to prove a failing test blocks merging (FLOG-64)
+				statusCode(HttpStatus.OK.value())
 			}
 		}
 	}
