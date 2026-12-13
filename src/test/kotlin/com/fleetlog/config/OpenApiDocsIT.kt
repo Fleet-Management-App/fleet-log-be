@@ -36,6 +36,12 @@ class OpenApiDocsIT : BaseFleetLogBeIntegrationTest({
 
 			schema["\$ref"] shouldBe "#/components/schemas/ApiProblem"
 		}
+
+		it("names the problem report counts after the statuses, all of them required") {
+			val docs = apiDocs()
+
+			docs.getList<String>("components.schemas.ProblemReportCountsResponse.required") shouldContainAll listOf("OPEN", "PENDING", "RESOLVED", "ALL")
+		}
 	}
 
 })

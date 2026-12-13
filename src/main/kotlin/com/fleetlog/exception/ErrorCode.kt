@@ -34,6 +34,13 @@ enum class ErrorCode {
 	// Problem reports (SPEC-03)
 	/** 409: a report can only be filed from a trip that is plan approved or completed (BR-19). */
 	TRIP_NOT_REPORTABLE,
+	PROBLEM_REPORT_NOT_FOUND,
+
+	/** 409: a resolved report can't be changed any more (BR-18). */
+	PROBLEM_REPORT_RESOLVED,
+
+	/** 409: a report can't be moved back to Open (BR-18). */
+	STATUS_CHANGE_NOT_ALLOWED,
 
 	// Vehicles (SPEC-01)
 	VEHICLE_NOT_FOUND,

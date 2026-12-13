@@ -42,6 +42,8 @@ class SecurityConfig(
 					.requestMatchers("/api/hello").permitAll()
 					// Managing the active organization's people is for Fleet Managers only (SPEC-08)
 					.requestMatchers("/api/organization/**").hasRole("FLEET_MANAGER")
+					// Handling problem reports is for Fleet Managers only; a driver sees them on the trip (SPEC-03)
+					.requestMatchers("/api/problem-reports/**").hasRole("FLEET_MANAGER")
 					.anyRequest().authenticated()
 			}
 			.oauth2ResourceServer { it.jwt { jwt -> jwt.jwtAuthenticationConverter(jwtConverter) } }
