@@ -31,6 +31,10 @@ enum class ErrorCode {
 	RECEIPT_PHOTO_TOO_LARGE,
 	REJECTION_REASON_REQUIRED,
 
+	// Problem reports (SPEC-03)
+	/** 409: a report can only be filed from a trip that is plan approved or completed (BR-19). */
+	TRIP_NOT_REPORTABLE,
+
 	// Vehicles (SPEC-01)
 	VEHICLE_NOT_FOUND,
 	VEHICLE_UNAVAILABLE,
